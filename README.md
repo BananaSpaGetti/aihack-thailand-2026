@@ -17,6 +17,10 @@ This is the story for friends who ask what I was doing all that time. You don't 
 
 I worked on one side of the team's solution: building models, testing ideas, and mixing models into files we could submit. My teammates built models of their own, and some of theirs went into my mix too.
 
+![Students working at laptops and tablets in a lecture hall](images/final-round.jpg)
+
+*During the final round.*
+
 I set the goals for my side, brought ideas and questions to test, and made decisions such as leaving out models that would have sent the data to an outside service.
 
 Code wasn't the hard part. When something breaks today, you can search the error and usually fix it quickly. Three other things were hard: finding features that help, deciding which models to use and how much to trust each one, and not fooling ourselves with our own test scores.
