@@ -23,7 +23,10 @@ Code wasn't the hard part. When something breaks today, you can search the error
 
 ## How we tested an idea
 
-![Workflow: one idea, test on set A, confirm on set B, add to the mix, submit. An idea with no gain at any step is dropped.](images/workflow.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/workflow-dark.png">
+  <img alt="Workflow: one idea, test on set A, confirm on set B, add to the mix, submit. An idea with no gain at any step is dropped." src="images/workflow-light.png">
+</picture>
 
 The stories below show why these steps matter.
 
@@ -89,15 +92,12 @@ All the numbers below come from made-up data. They are not competition scores.
 
 **How the pieces fit together**
 
-![Architecture: made-up data goes to a tree model and a linear model, their scores are put on the same scale, blended, and checked on rows never used before](images/architecture.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/architecture-dark.png">
+  <img alt="Architecture: made-up data goes to a tree model and a linear model, their scores are put on the same scale, blended, and checked on rows never used before" src="images/architecture-light.png">
+</picture>
 
-**A look at the code**, from [example 3](examples/03_lucky_winner.py):
-
-![Code from example 3: it tries 50 useless ideas and scores each one on two sets of rows](images/code.png)
-
-**All four examples running**
-
-![Terminal output of the four examples](images/program.png)
+This is the example code in this repo. It is not our competition solution.
 
 Here is what each result means.
 
@@ -112,22 +112,11 @@ memorises                 1.000        0.842        0.844
 
 **2. Mixing two models.** The mix beats both models, and it still does on rows that weren't used to choose the weight.
 
-```
-weight chosen for the tree model: 0.7
-                rows used to choose  rows used to check
-trees only                    0.833               0.846
-linear only                   0.813               0.822
-blend                         0.838               0.850
-```
+![Editor with the blend function from example 2 and its output in the terminal](images/example-blend.png)
 
 **3. The lucky winner.** The best of 50 useless ideas looks like progress, until a second set of rows is used to check it.
 
-```
-useless ideas tried:                 50
-looked like a gain on the first set: 5
-best idea, first set:                +0.0008
-same idea, second set:               -0.0005
-```
+![Editor with the loop from example 3 and its output in the terminal](images/example-lucky-winner.png)
 
 **4. The missing model.** The first version gives a score and says nothing. The second one stops and tells you what's wrong.
 
