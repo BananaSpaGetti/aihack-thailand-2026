@@ -114,6 +114,45 @@ memorises                 1.000        0.842        0.844
 
 ![Code of example 2: two models, their scores put on one scale, and the blend](images/example-blend.png)
 
+<details>
+<summary>Show the code to copy</summary>
+
+Lines 14 to 42 of [`examples/02_blend_by_weight.py`](examples/02_blend_by_weight.py):
+
+```python
+def to_rank(scores):
+    """Turn scores into positions from 0 to 1, so models share one scale."""
+    return np.argsort(np.argsort(scores)) / (len(scores) - 1)
+
+
+X, y = make_data(2000, seed=3)
+X_choose, y_choose = make_data(10000, seed=4)
+X_check, y_check = make_data(10000, seed=5)
+
+trees = HistGradientBoostingClassifier(random_state=0).fit(X, y)
+linear = LogisticRegression(max_iter=1000).fit(X, y)
+
+
+def blend(rows, weight):
+    a = to_rank(trees.predict_proba(rows)[:, 1])
+    b = to_rank(linear.predict_proba(rows)[:, 1])
+    return weight * a + (1 - weight) * b
+
+
+weights = np.arange(0, 1.01, 0.1)
+scores = [roc_auc_score(y_choose, blend(X_choose, w)) for w in weights]
+best = weights[int(np.argmax(scores))]
+
+print(f"weight chosen for the tree model: {best:.1f}")
+print(f"{'':<14}{'rows used to choose':>21}{'rows used to check':>20}")
+for name, w in [("trees only", 1.0), ("linear only", 0.0), ("blend", best)]:
+    choose = roc_auc_score(y_choose, blend(X_choose, w))
+    check = roc_auc_score(y_check, blend(X_check, w))
+    print(f"{name:<14}{choose:>21.3f}{check:>20.3f}")
+```
+
+</details>
+
 ```
 weight chosen for the tree model: 0.7
                 rows used to choose  rows used to check
@@ -125,6 +164,43 @@ blend                         0.838               0.850
 **3. The lucky winner.** The best of 50 useless ideas looks like progress, until a second set of rows is used to check it.
 
 ![Code of example 3: 50 useless ideas, each scored on two sets of rows](images/example-lucky-winner.png)
+
+<details>
+<summary>Show the code to copy</summary>
+
+Lines 13 to 39 of [`examples/03_lucky_winner.py`](examples/03_lucky_winner.py):
+
+```python
+X, y = make_data(4000, seed=6)
+X_first, y_first = make_data(3000, seed=7)
+X_second, y_second = make_data(3000, seed=8)
+
+model = LogisticRegression(max_iter=1000).fit(X, y)
+base_first = model.decision_function(X_first)
+base_second = model.decision_function(X_second)
+start_first = roc_auc_score(y_first, base_first)
+start_second = roc_auc_score(y_second, base_second)
+
+rng = np.random.default_rng(0)
+gains = []
+for _ in range(50):
+    first = base_first + 0.15 * rng.normal(size=len(y_first))
+    second = base_second + 0.15 * rng.normal(size=len(y_second))
+    gains.append(
+        (
+            roc_auc_score(y_first, first) - start_first,
+            roc_auc_score(y_second, second) - start_second,
+        )
+    )
+
+winner = max(gains)
+print("useless ideas tried:                 50")
+print(f"looked like a gain on the first set: {sum(g[0] > 0 for g in gains)}")
+print(f"best idea, first set:                {winner[0]:+.4f}")
+print(f"same idea, second set:               {winner[1]:+.4f}")
+```
+
+</details>
 
 ```
 useless ideas tried:                 50
