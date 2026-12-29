@@ -1,6 +1,6 @@
 # What I did at Aihack Thailand 2026
 
-In November and December 2026 I competed in Aihack Thailand, a machine learning competition for university students, with team SigmaModel. The task was to predict which customers would fail to repay an unsecured loan. 106 teams entered, 30 reached the final at Chulalongkorn University, and we finished in the top 10 on the AUC leaderboard.
+In November and December 2026 I competed in Aihack Thailand, a machine learning competition for university students, with team SigmaModel. The task was to predict which customers would fail to repay an unsecured loan. 106 teams entered, 30 reached the final at Chulalongkorn University, and we finished 4th of the 30 finalist teams on the final AUC leaderboard.
 
 This is the story for friends who ask what I was doing all that time. You don't need to know machine learning to follow it.
 
