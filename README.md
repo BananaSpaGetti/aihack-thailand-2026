@@ -2,9 +2,20 @@
 
 In November and December 2026 I competed in Aihack Thailand, a machine learning competition for university students, with team SigmaModel. The task was to predict which customers would fail to repay an unsecured loan. 106 teams entered, 30 reached the final at Chulalongkorn University, and we finished 4th of the 30 finalist teams on the final AUC leaderboard.
 
+In the final we were 17th on the Public leaderboard, which everyone could see during the round, and 4th on the Private one that decided the result.
+
+<img src="images/leaderboard-final.png" width="600" alt="Final round leaderboards. SigmaModel is 17th on the Public leaderboard and 4th on the Private leaderboard. Other teams' names are covered.">
+
+<details>
+<summary>The qualifying round: 15th on Public, 13th on Private</summary>
+
+<img src="images/leaderboard-qualifying.png" width="600" alt="Qualifying round leaderboards. SigmaModel is 15th on the Public leaderboard and 13th on the Private leaderboard. Other teams' names are covered.">
+
+</details>
+
 This is the story for friends who ask what I was doing all that time. You don't need to know machine learning to follow it.
 
-**What isn't here:** the competition's data, our real code, our scores and the details of our solution. The rules keep those private. The code in this repo was written afterwards on made-up data, to show the ideas. It is not what we submitted.
+**What isn't here:** the competition's data, our real code and the details of our solution. The rules keep those private. The code in this repo was written afterwards on made-up data, to show the ideas. It is not what we submitted.
 
 ## Four words you'll need
 
