@@ -1,8 +1,8 @@
 # What I did at Aihack Thailand 2026
 
-In November and December 2026 I competed in Aihack Thailand, a machine learning competition for university students, with team SigmaModel. The task was to predict which customers would fail to repay an unsecured loan. 106 teams entered, 30 reached the final at Chulalongkorn University, and we finished 4th of the 30 finalist teams on the final AUC leaderboard.
+In November and December 2026 I competed in Aihack Thailand, a machine learning competition for university students, with team SigmaModel. The task was to predict which customers would fail to repay an unsecured loan. 106 teams entered and 30 reached the final at Chulalongkorn University.
 
-In the final we were 17th on the Public leaderboard, which everyone could see during the round, and 4th on the Private one that decided the result.
+During the final we were 17th on the leaderboard everyone could see. When the real results opened, we were 4th. This is the story of that gap.
 
 <img src="images/leaderboard-final.png" width="600" alt="Final round leaderboards. SigmaModel is 17th on the Public leaderboard and 4th on the Private leaderboard. Other teams' names are covered.">
 
@@ -13,24 +13,45 @@ In the final we were 17th on the Public leaderboard, which everyone could see du
 
 </details>
 
-This is the story for friends who ask what I was doing all that time. You don't need to know machine learning to follow it.
+This page is for friends who ask what I was doing all that time. You don't need to know machine learning to follow it.
 
-**What isn't here:** the competition's data, our real code and the details of our solution. The rules keep those private. The code in this repo was written afterwards on made-up data, to show the ideas. It is not what we submitted.
+**What isn't here:** the competition's data, our real code, and the details of our features and our mix. The rules keep the organiser's information private. The code in this repo was written afterwards on made-up data, to show the ideas. It is not what we submitted.
 
-## Four words you'll need
+## The words you'll need
 
 - **Model:** a program that learns patterns from past examples and gives each new case a risk score.
 - **Feature:** one piece of information the model looks at, often calculated from the raw data.
 - **AUC:** how well the scores put risky cases above safe ones. 0.5 is guessing and 1.0 is perfect.
 - **Overfitting:** when a model memorises its examples instead of learning from them. It looks great in practice and then does worse on new cases.
+- **Validation:** testing yourself. You hide some rows where you know the answer, and score your model on them.
+- **Public and private leaderboard:** the public one shows scores while you compete. The private one uses different rows, stays hidden until the end, and decides the final rank.
 
 ## My part
 
-I worked on one side of the team's solution: building models, testing ideas, and mixing models into files we could submit. My teammates built models of their own, and some of theirs went into my mix too.
+I worked on one side of the team's solution: building models, testing ideas, and mixing models into files we could submit. I set the goals, brought ideas and questions to test, and made the calls, such as judging by our own validation first and leaving out models that would have sent the data to an outside service. AI tools wrote and ran much of the code on my side.
 
-I set the goals for my side, brought ideas and questions to test, and made decisions such as leaving out models that would have sent the data to an outside service.
+My teammates built models of their own. [James](https://github.com/jamesTumarai), a close friend, made a set of models that became a big part of our final result, and we swapped files all the way through. That story is below.
 
-Code wasn't the hard part. When something breaks today, you can search the error and usually fix it quickly. Three other things were hard: finding features that help, deciding which models to use and how much to trust each one, and not fooling ourselves with our own test scores.
+## Getting ready
+
+We registered on 13 October, about three and a half weeks before the first round, and I started practising the same day.
+
+- **Practice data:** public loan and credit datasets, and past Kaggle competitions with the same kind of question.
+- **Blind rehearsals:** I hid the answers from myself, went through a whole competition from start to finish, and only then checked the score.
+- **A small private contest:** in early November I set one up on Kaggle for four friends, so we could practise together.
+- **A plan before the data:** when the first round opened on 7 November, I wrote down how we would test ideas before downloading anything.
+
+## The first round: 13th place
+
+We started with a common way of testing, and on the second day found that it was too kind to us. It said some changes helped when they didn't. So we switched to hiding 20% of the rows, many times over, and trusting only what held up there.
+
+Our usual models soon stopped improving, however we tuned them. What moved the score was a different kind of model, one that had already learned from a huge number of other tables before it saw ours. Two of those gave us our two biggest jumps.
+
+We finished 13th of 102 on the private leaderboard and reached the final. The team at the top of the public one didn't.
+
+## Between the rounds
+
+I wrote up what had worked and what hadn't, and turned it into a guide for the final. At the end of November I did one more blind rehearsal, on another public credit dataset. We also prepared for the quiz that was part of the final.
 
 ## How we tested an idea
 
@@ -39,7 +60,51 @@ Code wasn't the hard part. When something breaks today, you can search the error
   <img alt="Workflow: one idea, test on set A, confirm on set B, add to the mix, submit. An idea with no gain at any step is dropped." src="images/workflow-light.png">
 </picture>
 
-The stories below show why these steps matter.
+In the final we had three days, 8 to 10 December. On the first evening I decided that our own validation came first and the public leaderboard second.
+
+## From 17th to 4th
+
+The public leaderboard is tempting. You see a number go up and want to keep whatever caused it. But it covers only some of the rows, so part of every score is luck.
+
+After the competition, the site showed the private score of every file we had sent in. So I could go back and see who had been right when our own tests and the public leaderboard disagreed. Three times stood out.
+
+- **Which mix to build on.** My tests preferred one mix, and the public leaderboard preferred an older one. I built on my tests' favourite. The private scores agreed with my tests.
+- **Averaging two finished files.** We tried averaging one of my files, which already had James's models in it, with James's own file. My tests said it was worse, and the public leaderboard said it was better. On the private rows it was worse, and so was every other mix of that kind we tried.
+- **A special rule.** My tests liked it and the public leaderboard didn't. On the private rows it made almost no difference, so neither was really right.
+
+On the last morning I changed which of my files would count, about two hours before the deadline, to the best of the ones we had finished testing. It gave us 4th place. The file I had ticked before would have left us around 7th.
+
+When the private results opened we had climbed 13 places, the biggest climb of the 30 teams. Our score held up, and it fell less than almost every other team's. The team that led the public leaderboard finished 20th.
+
+Testing isn't the whole story. We climbed mostly because other teams' scores fell more than ours, and our best public file would have come 4th too. I think ours held because we had tested carefully all the way through, but I can't prove that, and there is always some luck.
+
+[Example 5](examples/05_public_or_private.py) shows the general idea on made-up data.
+
+## What raised our score
+
+- **Better features.** In the final, the biggest gain on my side came from features, not from cleverer models. I can't describe them here, because they come from the organiser's data.
+- **Models that had already learned from other tables.** They worked well next to the usual ones.
+- **Mixing models that think differently.** No single model was as good as the mix.
+- **James's models.** On the last day they gave my mix its biggest jump on the public leaderboard.
+
+All four still helped on the private rows, so they weren't just luck on the public ones.
+
+## What James and I gave each other
+
+We swapped files in both rounds, and both of our scores went up because of it in the final.
+
+**In the first round** I sent James my test sets, and James sent me the code for their best model. I ran it on my faster PC, ten times on ten different splits. It was a good model, but it made my mix a little worse every time, so I left it out. A good model doesn't always help a mix.
+
+**In the final** I sent James my work: code, predictions and test sets. Their best file used mine as its base, and adding their own models made it better than mine had been alone.
+
+On the last morning James sent me theirs, a set of more than a hundred models. Many were neural networks. I had tried several of those myself in the final, and every one had made my mix worse. James had got them to work, and they ranked customers quite differently from mine. When I added them, our public score made its biggest jump of the day. They carry almost half of the weight in the final file from my side, and our second pick was James's own file. The private scores say the gain was real. Without James's models we would probably have finished around 6th or 7th instead of 4th.
+
+**We both got something wrong.** We had tested in different ways. I hid 20% of the rows and trained on the rest. James used ten rounds and hid 10% each time. Both are good methods, but they don't mix. James's models had learned from more rows than mine, and their blend had been tuned on rows I was using as my test. So on my tests, James's models seemed to help about twice as much as they really did.
+
+- James trusted that number at first and gave their own models more than half of the weight. The public leaderboard showed no gain, so they cut it to about a quarter, and the score went up. The private scores later showed that both versions had helped, so James's models were better than the public leaderboard made them look.
+- I had tuned my own mix on some of my test rows too, so my numbers were a little too kind as well. Then I tried to build one of James's kinds of model myself that same morning, and mine failed.
+
+**What we learned:** before you join two people's work, agree on one split of the data, so that both are measured with the same ruler.
 
 ## What went wrong, and what we did
 
@@ -61,9 +126,7 @@ If you try enough things, one of them will look good by luck.
 
 We added a special rule for certain groups of customers. It passed both sets of our own tests. Then we submitted it, and the public score went down. We took it out.
 
-It happened on a bigger scale to another team. In the qualifying round their validation score, meaning the score from their own tests, was very high. When the real results came out, they weren't among the 30 finalists. It can happen to anyone.
-
-**What I learned:** your own tests can still be wrong, especially when the gain is tiny. [Example 1](examples/01_honest_validation.py) shows the bigger version of this problem, a model that looks perfect on rows it has already seen.
+**What I learned:** your own tests can still be wrong, especially when the gain is tiny. The private scores later showed that the rule had made almost no difference at all. [Example 1](examples/01_honest_validation.py) shows the bigger version of this problem, a model that looks perfect on rows it has already seen.
 
 ### 4. The model that went missing
 
@@ -73,22 +136,17 @@ We mixed several models into one answer. For some of our tests, one model's file
 
 ### 5. A weaker model that made the team stronger
 
-One new model looked better than our main one after a few runs. After more runs it turned out to be worse, so the early lead was luck. We tried it in the mix anyway, and the public score went up. My best explanation is that it made different mistakes from the others.
+One new model looked better than our main one after a few runs. After more runs it turned out to be worse, so the early lead was luck. We tried it in the mix anyway, and the public score went up. The private score went up too. My best explanation is that it made different mistakes from the others.
 
 **What I learned:** when you mix models, a different one can be worth more than another good one. [Example 2](examples/02_blend_by_weight.py) shows how a mix can beat both of its parts.
-
-## The last day
-
-Near the top, scores were so close that a tiny gain could move a team up. By the final morning there was no big idea left, only small ones. We tried one more model just before uploads closed. The results were mixed, so we left it out.
-
-For the final ranking we chose two different submissions: the mix from my side and one from a teammate. That way we weren't relying on a single answer.
 
 ## If I did it again
 
 1. Set up honest testing on the first day, before trying to improve anything.
-2. Decide how big a gain has to be before we believe it.
-3. Make every program stop loudly when something is missing.
-4. Look for models that are different, not only models that are strong.
+2. Agree on one split of the data with the whole team.
+3. Decide how big a gain has to be before we believe it.
+4. Make every program stop loudly when something is missing.
+5. Look for models that are different, not only models that are strong.
 
 ## Try the examples
 
@@ -226,4 +284,12 @@ same idea, second set:               -0.0005
 quiet blend, no error shown: 0.828
 strict blend stops:          missing from the blend: model_c
 strict blend, name fixed:    0.877
+```
+
+**5. Public or private.** A made-up team has 120 files. The public leaderboard scores them on a small set of rows, and the team's own tests use a larger one. The public favourite falls further and ends up lower on the private leaderboard. It's the general idea, not a replay of our final. These are averages over 20 tries.
+
+```
+file chosen by   score when chosen  private score  place out of 120
+public                       0.878          0.861                24
+own tests                    0.869          0.863                16
 ```
