@@ -17,13 +17,15 @@ This is the story for friends who ask what I was doing all that time. You don't 
 
 I worked on one side of the team's solution: building models, testing ideas, and mixing models into files we could submit. My teammates built models of their own, and some of theirs went into my mix too.
 
-![Students working at laptops and tablets in a lecture hall](images/final-round.jpg)
-
-*During the final round.*
-
 I set the goals for my side, brought ideas and questions to test, and made decisions such as leaving out models that would have sent the data to an outside service.
 
 Code wasn't the hard part. When something breaks today, you can search the error and usually fix it quickly. Three other things were hard: finding features that help, deciding which models to use and how much to trust each one, and not fooling ourselves with our own test scores.
+
+## How we tested an idea
+
+![Workflow: one idea, test on set A, confirm on set B, add to the mix, submit. An idea with no gain at any step is dropped.](images/workflow.png)
+
+The stories below show why these steps matter.
 
 ## What went wrong, and what we did
 
@@ -84,6 +86,20 @@ python examples/01_honest_validation.py
 ```
 
 All the numbers below come from made-up data. They are not competition scores.
+
+**How the pieces fit together**
+
+![Architecture: made-up data goes to a tree model and a linear model, their scores are put on the same scale, blended, and checked on rows never used before](images/architecture.png)
+
+**A look at the code**, from [example 3](examples/03_lucky_winner.py):
+
+![Code from example 3: it tries 50 useless ideas and scores each one on two sets of rows](images/code.png)
+
+**All four examples running**
+
+![Terminal output of the four examples](images/program.png)
+
+Here is what each result means.
 
 **1. Honest validation.** The model that memorises gets a perfect score on rows it has seen, and a much lower one on new rows. Scoring each row with a model that never saw it ("out-of-fold") gives a far more honest number.
 
