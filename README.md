@@ -112,11 +112,26 @@ memorises                 1.000        0.842        0.844
 
 **2. Mixing two models.** The mix beats both models, and it still does on rows that weren't used to choose the weight.
 
-![Editor with the blend function from example 2 and its output in the terminal](images/example-blend.png)
+![Code of example 2: two models, their scores put on one scale, and the blend](images/example-blend.png)
+
+```
+weight chosen for the tree model: 0.7
+                rows used to choose  rows used to check
+trees only                    0.833               0.846
+linear only                   0.813               0.822
+blend                         0.838               0.850
+```
 
 **3. The lucky winner.** The best of 50 useless ideas looks like progress, until a second set of rows is used to check it.
 
-![Editor with the loop from example 3 and its output in the terminal](images/example-lucky-winner.png)
+![Code of example 3: 50 useless ideas, each scored on two sets of rows](images/example-lucky-winner.png)
+
+```
+useless ideas tried:                 50
+looked like a gain on the first set: 5
+best idea, first set:                +0.0008
+same idea, second set:               -0.0005
+```
 
 **4. The missing model.** The first version gives a score and says nothing. The second one stops and tells you what's wrong.
 
